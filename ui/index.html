@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Anti-AFK</title><link rel="stylesheet" href="style.css"></head>
+<body class="night">
+<section class="scene" data-tauri-drag-region>
+  <header data-tauri-drag-region>
+    <span data-tauri-drag-region>Anti-AFK</span>
+    <button id="compact" aria-label="Small window" title="Small window"><svg viewBox="0 0 16 16"><path d="M3 10l5-5 5 5"/></svg></button>
+    <button id="min" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+    <button id="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </header>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="top">
+    <div>
+      <div id="clock">--:--</div>
+      <div id="status" role="status"></div>
+    </div>
+    <button id="power" role="switch" aria-checked="false" aria-label="Anti-AFK"><i></i></button>
+  </div>
+  <div class="world" aria-hidden="true">
+    <div id="guy">
+      <b id="zzz">z</b>
+      <svg viewBox="0 0 40 56" shape-rendering="crispEdges">
+        <rect class="arm l" x="2" y="18" width="7" height="17" fill="#ffcd78"/><rect class="arm r" x="31" y="18" width="7" height="17" fill="#ffcd78"/>
+        <rect class="leg l" x="9" y="36" width="10" height="20" fill="#263e8c"/><rect class="leg r" x="21" y="36" width="10" height="20" fill="#1d3070"/>
+        <rect x="9" y="17" width="22" height="20" fill="#e44048"/><rect x="12" y="2" width="16" height="15" fill="#ffcd78"/>
+        <g class="eyes" fill="#10204f"><rect x="16" y="7" width="3" height="5"/><rect x="23" y="7" width="3" height="5"/></g>
+      </svg>
+    </div>
+    <div id="blocks"></div>
+  </div>
+</section>
+<nav role="tablist">
+  <button role="tab" data-tab="move" aria-selected="true">Movement</button>
+  <button role="tab" data-tab="smart" aria-selected="false">Smart</button>
+  <button role="tab" data-tab="app" aria-selected="false">App</button>
+  <button role="tab" data-tab="log" aria-selected="false">Log</button>
+</nav>
+<main>
+  <section id="move">
+    <label class="range" for="minutes"><span>Every <b id="minutesText"></b></span><small>Roblox kicks after 20 minutes</small></label>
+    <input id="minutes" data-set="minutes" type="range" min="1" max="19">
+    <fieldset><legend>What does your character do?</legend>
+      <div class="choices">
+        <label><input type="radio" name="action" value="jump"><span><b>Jump</b><small>Space bar</small></span></label>
+        <label><input type="radio" name="action" value="camera"><span><b>Look around</b><small>Arrow keys, you stay put</small></span></label>
+        <label><input type="radio" name="action" value="zoom"><span><b>Zoom</b><small>O and I, you stay put</small></span></label>
+        <label><input type="radio" name="action" value="walk"><span><b>Walk</b><small>One step and back</small></span></label>
+      </div>
+    </fieldset>
+    <button id="now" class="wide">Do it once now</button>
+  </section>
+  <section id="smart" hidden>
+    <label class="row"><span>Skip while you are playing<small>The timer restarts when you move or click</small></span><input type="checkbox" data-set="skip_playing"></label>
+    <label class="row"><span>Wait while you type<small>Switches once you pause, 1 minute later at most</small></span><input type="checkbox" data-set="wait_typing"></label>
+    <label class="row"><span>All Roblox windows<small>Useful with several accounts at once</small></span><input type="checkbox" data-set="all_windows"></label>
+    <label class="row"><span>Turn on when Roblox opens</span><input type="checkbox" data-set="auto_start"></label>
+    <label class="row"><span>Keep the PC awake<small>No sleep mode while it is on</small></span><input type="checkbox" data-set="keep_awake"></label>
+    <label class="row"><span>Turn off automatically</span><select data-set="stop_hours"><option value="0">Never</option><option value="1">After 1 hour</option><option value="2">After 2 hours</option><option value="4">After 4 hours</option><option value="8">After 8 hours</option><option value="12">After 12 hours</option></select></label>
+  </section>
+  <section id="app" hidden>
+    <label class="row"><span>Shortcut for on and off<small>Also works in the game</small></span><select data-set="hotkey"><option value="0">None</option><option value="6">F6</option><option value="7">F7</option><option value="8">F8</option><option value="9">F9</option><option value="10">F10</option></select></label>
+    <label class="row"><span>Sound when the connection drops</span><input type="checkbox" data-set="warn_lost"></label>
+    <label class="row"><span>Always on top</span><input type="checkbox" data-set="on_top"></label>
+    <label class="row"><span>Closing hides the app<small>It stays next to the clock</small></span><input type="checkbox" data-set="to_tray"></label>
+    <label class="row"><span>Always night<small>Dark screen, even while it is on</small></span><input type="checkbox" data-set="always_night"></label>
+  </section>
+  <section id="log" hidden>
+    <dl><div><dt>This session</dt><dd id="session"></dd></div><div><dt>In total</dt><dd id="total"></dd></div><div><dt>On for</dt><dd id="uptime"></dd></div></dl>
+    <ol id="entries"></ol>
+  </section>
+</main>
+<footer id="server"></footer>
+<script src="app.js"></script>
+</body></html>
